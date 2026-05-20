@@ -1,0 +1,42 @@
+ {
+        basliq: "Ehtiram",
+        tesvir: "Qəhrəmanlarımıza və onların ailələrinə dərin hörmət və ehtiram göstərmək",
+        ikon: "fa-heart",
+        rengKlası: "bg-blue"
+    },
+    {
+        basliq: "Xatirə",
+        tesvir: "Qəhrəmanlarımızın xatirəsini gələcək nəsillər üçün qoruyub saxlamaq",
+        ikon: "fa-shield-halved",
+        rengKlası: "bg-red"
+    },
+    {
+        basliq: "Arxiv",
+        tesvir: "Dəqiq və etibarlı məlumatların toplanması və saxlanması",
+        ikon: "fa-box-archive",
+        rengKlası: "bg-green"
+    }
+];
+
+
+var qutu = document.getElementById("kartlar-qutusu");
+
+
+for (var i = 0; i < deyerlerSiyahisi.length; i++) {
+    
+    
+    var kartMelumati = deyerlerSiyahisi[i];
+
+   
+    var kartHtml = 
+        '<div class="value-card">' +
+            '<div class="card-icon ' + kartMelumati.rengKlası + '">' +
+                '<i class="fa-solid ' + kartMelumati.ikon + '"></i>' +
+            '</div>' +
+            '<h3>' + kartMelumati.basliq + '</h3>' +
+            '<p>' + kartMelumati.tesvir + '</p>' +
+        '</div>';
+
+    // innerHTML vasitəsilə hər bir kartı mövcud qutunun içinə artıraraq yazdırırıq
+    qutu.innerHTML = qutu.innerHTML + kartHtml;
+}
